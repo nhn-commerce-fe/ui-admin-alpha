@@ -4,10 +4,97 @@
         <title>NCDS Admin Blog</title>
         <link>https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin</link>
         <description>NCDS Admin Blog</description>
-        <lastBuildDate>Fri, 06 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>ko</language>
+        <item>
+            <title><![CDATA[v1.8.29]]></title>
+            <link>https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29</link>
+            <guid>https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ui-admin 릴리즈 노트 (v1.8.29)]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_ejz8" id="ui-admin-릴리즈-노트-v1829">ui-admin 릴리즈 노트 (v1.8.29)<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29#ui-admin-%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8-v1829" class="hash-link" aria-label="ui-admin 릴리즈 노트 (v1.8.29)에 대한 직접 링크" title="ui-admin 릴리즈 노트 (v1.8.29)에 대한 직접 링크" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="기능-추가">기능 추가<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29#%EA%B8%B0%EB%8A%A5-%EC%B6%94%EA%B0%80" class="hash-link" aria-label="기능 추가에 대한 직접 링크" title="기능 추가에 대한 직접 링크" translate="no">​</a></h3>
+<ul>
+<li class="">Table에서 여러 행을 하나로 묶고, 값이 같은 칸을 세로로 병합할 수 있습니다. (#648)<!-- -->
+<ul>
+<li class="">React: <code>Table.RowGroup</code>으로 묶은 행은 hover·선택 상태가 묶음 전체에 함께 표시됩니다. 묶음을 쓰지 않는 표는 그대로입니다.</li>
+<li class="">HTML(CDN): <code>Table</code> 옵션 <code>groupKey</code>로 행을 묶고, <code>mergeKeys</code>로 값이 같은 연속 행의 칸을 세로로 병합합니다.</li>
+<li class="">병합 칸에 마우스를 올리면 그 칸이 덮는 행까지 hover 배경이 퍼집니다(rowSpan 최대 10).</li>
+<li class="">행 드래그는 병합 블록 단위로 움직입니다. 블록 가운데에는 놓을 수 없고, 다중 선택이면 각 선택 행의 블록을 함께 옮깁니다.</li>
+<li class=""><code>onRowDrop</code>(React)·<code>onDrop</code>(CDN <code>Draggable</code>)의 마지막 인자로 이번 드래그로 옮길 행 전부(<code>moveIds</code>)를 넘깁니다. 기존 콜백은 그대로 동작합니다.</li>
+</ul>
+</li>
+<li class="">MCP(<code>@ncds/ui-admin-mcp</code>)에 행 묶음·병합 칸 스펙을 반영했습니다. (#707)<!-- -->
+<ul>
+<li class=""><code>render_to_html</code>이 <code>Table.Cell</code>·<code>Table.HeaderCell</code>의 <code>rowSpan</code>·<code>colSpan</code>을 그대로 출력합니다.</li>
+<li class="">행 묶음·병합 칸 예시와, 병합 블록 기준 행 재정렬 예시를 추가했습니다.</li>
+</ul>
+</li>
+<li class="">ProgressBar에 사이즈 <code>size</code>(<code>xs</code>·<code>sm</code>, 기본값 <code>xs</code>)를 추가했습니다. (#733)<!-- -->
+<ul>
+<li class=""><code>sm</code>은 바 높이 8px, 레이블 글자 14px입니다. <code>xs</code>는 기존 모양 그대로입니다.</li>
+<li class="">React·HTML(CDN) 모두 컨테이너에 <code>ncua-progress-bar--{size}</code> 클래스가 붙습니다(기본값 포함). CDN은 <code>xs</code>·<code>sm</code> 밖의 값을 <code>xs</code>로 처리합니다.</li>
+<li class="">MCP(<code>@ncds/ui-admin-mcp</code>)에 <code>size</code> 옵션을 반영했습니다.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="버그-수정">버그 수정<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29#%EB%B2%84%EA%B7%B8-%EC%88%98%EC%A0%95" class="hash-link" aria-label="버그 수정에 대한 직접 링크" title="버그 수정에 대한 직접 링크" translate="no">​</a></h3>
+<ul>
+<li class="">여러 묶음에 걸쳐 아래 묶음부터 선택해 끌면 <code>moveIds</code> 순서가 뒤집히던 문제를 수정했습니다. 이제 항상 표에 놓인 순서입니다. (#750)</li>
+<li class="">React: 블록 마지막 행이 <code>dragId</code> 없는 종속 행이면 블록 아래로 놓을 수 없던 문제를 수정했습니다. (#750)</li>
+<li class="">HTML(CDN): 마지막 블록 아래로 끌면 앞쪽 행 아래로 떨어지던 문제를 수정했습니다. (#750)</li>
+<li class="">DataGrid 안의 <code>selectable</code> 표에서 선택 행 좌측선이 한 줄 더 보이던 문제를 수정했습니다. (#648)</li>
+<li class="">SelectBox·ComboBox 트리거가 넓어도 옵션 텍스트가 327px에서 말줄임되어 옵션 목록 오른쪽이 비던 문제를 수정했습니다. (#683)<!-- -->
+<ul>
+<li class="">327px 제한을 옵션 텍스트가 아니라 옵션 목록 최대 너비(341px = 옵션 327px + 좌우 패딩·테두리)에 적용합니다.</li>
+<li class="">트리거가 341px 이상이면 옵션 목록이 트리거 너비를 따르고, 옵션 텍스트가 목록 끝까지 표시됩니다.</li>
+<li class="">트리거가 341px보다 좁으면 긴 옵션의 목록 최대 너비가 약 379px에서 341px로 줄어, 원래 기준인 약 20자에서 말줄임됩니다.</li>
+<li class="">React·HTML(CDN) 모두 적용되며, Table 안(Portal) 목록도 같은 기준입니다. Props 변경은 없습니다.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="개선">개선<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29#%EA%B0%9C%EC%84%A0" class="hash-link" aria-label="개선에 대한 직접 링크" title="개선에 대한 직접 링크" translate="no">​</a></h3>
+<ul>
+<li class="">행 드래그 중 포인터가 움직일 때마다 표 전체를 다시 읽던 계산을 없앴습니다. 행이 많은 표에서 드래그가 가벼워집니다. (#750)</li>
+<li class="">HTML(CDN) ProgressBar는 <code>label</code>·<code>color</code>에 정해진 값만 클래스로 출력합니다. <code>color</code>는 대소문자·앞뒤 공백을 무시하고, 목록 밖 값은 레이블 없음·색 클래스 없음으로 그립니다. (#733)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="스타일-개선">스타일 개선<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29#%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%9C%EC%84%A0" class="hash-link" aria-label="스타일 개선에 대한 직접 링크" title="스타일 개선에 대한 직접 링크" translate="no">​</a></h3>
+<ul>
+<li class="">메인 개편으로 콘텐츠 바탕이 Gray/50이 되어 PageTitle 스타일을 맞췄습니다. (#544)<!-- -->
+<ul>
+<li class="">Default·Detail: 흰 배경과 그림자를 없애 투명하게 표시합니다. 패딩은 <code>24px 40px</code> → <code>32px 40px 0</code>으로 바뀝니다.</li>
+<li class="">Fixed·Fixed Detail: 배경을 <code>--gray-50</code>으로, 하단 border를 <code>--gray-300</code> → <code>--gray-100</code>으로 바꾸고 그림자를 없앴습니다. 패딩은 그대로입니다.</li>
+<li class="">마크업·Props 변경은 없습니다.</li>
+</ul>
+</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="breaking-changes">Breaking Changes<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.29#breaking-changes" class="hash-link" aria-label="Breaking Changes에 대한 직접 링크" title="Breaking Changes에 대한 직접 링크" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>PageTitle 모양과 높이가 바뀝니다.</strong> (#544)<!-- -->
+<ul>
+<li class="">Default·Detail은 아래 패딩이 0이 되어 높이가 16px 줄어듭니다. PageTitle 아래 콘텐츠와 PageTitle 위치를 따라가는 Floating Notification이 16px 올라갑니다.</li>
+<li class="">흰 본문 화면에서는 Fixed가 회색(<code>--gray-50</code>)으로 보입니다. 흰 본문용 예외 옵션은 없습니다.</li>
+<li class="">PageTitle의 흰 배경·그림자를 전제로 만든 화면은 확인이 필요합니다.</li>
+</ul>
+</li>
+<li class=""><strong>병합 칸(rowSpan 2 이상)의 모양이 바뀝니다.</strong> (#648)<!-- -->
+<ul>
+<li class="">hover하면 그 칸이 덮는 행까지 배경이 퍼지고, 병합 칸 기본 배경이 투명에서 흰색 계열로 바뀝니다.</li>
+<li class="">CDN <code>1.8</code> 경로를 쓰는 화면(고도몰5 등)은 배포 즉시 적용됩니다.</li>
+</ul>
+</li>
+<li class=""><strong>React 다중 선택 드래그는 <code>Table.Body</code>·<code>Table.RowGroup</code> 안의 선택 행만 옮깁니다.</strong> 맨 <code>&lt;tbody&gt;</code>에 넣은 선택 행은 이동 대상에서 빠지며, 미리보기 건수와 실제 이동이 같아집니다. (#750)</li>
+<li class=""><strong>HTML(CDN) <code>Draggable</code>은 병합 블록 끝 행에 <code>data-draggable-id</code>가 없으면 그 블록 아래로 드롭하지 않습니다.</strong> 병합 블록의 모든 행에 id를 주거나, <code>onDrop</code>에서 종속 행을 함께 옮겨 주세요. (#750)</li>
+<li class=""><strong>ProgressBar bottom 레이블을 쓰는 화면의 높이가 4px 줄어듭니다.</strong> (#733)<!-- -->
+<ul>
+<li class="">바와 bottom 레이블 사이 간격을 디자인 기준(단일 8px, 다중 세그먼트 4px)으로 맞췄습니다. <code>size</code>와 관계없이 적용됩니다.</li>
+<li class="">right·float 레이블과 레이블 없는 바는 그대로입니다.</li>
+</ul>
+</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[v1.8.28]]></title>
             <link>https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.28</link>
@@ -722,35 +809,6 @@ createOnChangeHandler의 복원 분기가 stale한 _previousDateBeforeInput으�
 <ul>
 <li class="">케이스 1: 초기화 시 종료일 미초기화 → 해결</li>
 <li class="">케이스 2: 종료일 수동 삭제 후 초기화 시 이전 값 복원 → 해결</li>
-</ul>
-</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[v1.8.9]]></title>
-            <link>https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.9</link>
-            <guid>https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.9</guid>
-            <pubDate>Wed, 10 Jun 2026 00:00:00 GMT</pubDate>
-            <description><![CDATA[ui-admin 릴리즈 노트 (v1.8.9)]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_ejz8" id="ui-admin-릴리즈-노트-v189">ui-admin 릴리즈 노트 (v1.8.9)<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.9#ui-admin-%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8-v189" class="hash-link" aria-label="ui-admin 릴리즈 노트 (v1.8.9)에 대한 직접 링크" title="ui-admin 릴리즈 노트 (v1.8.9)에 대한 직접 링크" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="신규-기능">신규 기능<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.9#%EC%8B%A0%EA%B7%9C-%EA%B8%B0%EB%8A%A5" class="hash-link" aria-label="신규 기능에 대한 직접 링크" title="신규 기능에 대한 직접 링크" translate="no">​</a></h3>
-<ul>
-<li class=""><a class="" href="https://nhn-commerce-fe.github.io/ui-admin-alpha/docs/components/badge">Badge</a> 에 <code>new-badge</code> 타입을 추가하였습니다.<!-- -->
-<ul>
-<li class="">신규 콘텐츠를 표시하는 N 마크 배지로, <code>@ncds/ui-admin-icon</code> 의 <code>new</code> 아이콘을 활용합니다.</li>
-</ul>
-</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_ejz8" id="버그-수정">버그 수정<a href="https://nhn-commerce-fe.github.io/ui-admin-alpha/releases/ui-admin/release-note-ui-admin-1.8.9#%EB%B2%84%EA%B7%B8-%EC%88%98%EC%A0%95" class="hash-link" aria-label="버그 수정에 대한 직접 링크" title="버그 수정에 대한 직접 링크" translate="no">​</a></h3>
-<ul>
-<li class=""><a class="" href="https://nhn-commerce-fe.github.io/ui-admin-alpha/docs/components/image-file-input">ImageFileInput</a> 에서 <code>onFail</code> 콜백으로 전달되는 <code>InvalidFile</code> 의 <code>size</code> · <code>name</code> · <code>type</code> 이 <code>undefined</code> 로 전달되던 현상을 수정하였습니다.<!-- -->
-<ul>
-<li class=""><code>File</code> 객체를 스프레드(<code>{...file}</code>)하면 프로토타입 getter 가 복사되지 않는 문제로, <code>toInvalidFile()</code> 헬퍼로 각 속성을 명시적으로 복사하도록 수정하였습니다.</li>
-</ul>
-</li>
-<li class=""><a class="" href="https://nhn-commerce-fe.github.io/ui-admin-alpha/docs/components/table">Table</a> 에서 세로형(vertical) 테이블 내부에 가로형(horizontal) 테이블을 중첩할 때 헤더 셀 스타일이 내부 테이블로 오염되던 현상을 수정하였습니다.<!-- -->
-<ul>
-<li class=""><code>.ncua-table--vertical</code> 의 하위 선택자가 내부 테이블의 <code>th</code> 까지 영향을 미치던 문제를 수정하였습니다.</li>
 </ul>
 </li>
 </ul>]]></content:encoded>
